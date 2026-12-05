@@ -109,7 +109,7 @@ function receive(req, res) {
     console.log(`Status: ${s.status} for message ${s.id} to ${s.recipient_id}`);
   }
 
-  if (profileName.trim().toLowerCase() === "anubhav" && field === "messages" && msg?.from) {
+  if (field === "messages" && msg?.from) {
     const phone = withPlus(msg.from);
     console.log("Forwarding to AJO for", phone);
     sendAjoEvent(phone).catch((err) => {
